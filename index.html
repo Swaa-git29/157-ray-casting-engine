@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>Raycasting Engine | VishwaNova 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="view-3d"></canvas>
+        <div id="instruction-overlay">
+            <div class="io-content">
+                <h2>NEURAL EXPLORER v1.0</h2>
+                <p>WASD / ARROWS : MOVE & ROTATE</p>
+                <p>SHIFT : RUN</p>
+                <button id="btn-start">SYNC INTERFACE</button>
+            </div>
+        </div>
+        <div id="hud">
+            <div class="minimap-box"><canvas id="minimap"></canvas></div>
+            <div class="stats-box">COORD: <span id="pos-val">0, 0</span></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+    <!-- Audio System -->
+    <div id="audio-controls" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 50%; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+        <svg id="audio-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </div>
+    <audio id="bg-audio" loop>
+        <source src="https://cdn.pixabay.com/audio/2021/11/25/audio_91b32e02f9.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const audioControls = document.getElementById('audio-controls');
+        const audioIcon = document.getElementById('audio-icon');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+            } else {
+                audio.play().then(() => {
+                    audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                }).catch(e => console.log("Playback failed"));
+            }
+            isPlaying = !isPlaying;
+        }
+
+        audioControls.addEventListener('click', toggleAudio);
+
+        // Global interaction listener for autoplay
+        document.addEventListener('click', () => {
+            if (!isPlaying) {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    audioIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                });
+            }
+        }, { once: true });
+    </script>
+    </body>
+</html>
